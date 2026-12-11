@@ -21,16 +21,17 @@ concurrency: family-build
 
 env:
   UPSTREAM: mealie-recipes/mealie
-  # Both branches were rebased onto v3.29.0 (its header title line clashed
-  # with the skin). The old smart-scaling / recipes-bread-bin stay as they were.
-  PATCH_BRANCH: smart-scaling-v3.29
+  # Both branches were rebased onto v3.32.0 (v3.31.0 renamed the recipe type
+  # on a line the scaling patch edits). The -v3.29 branches and the old
+  # smart-scaling / recipes-bread-bin stay as they were.
+  PATCH_BRANCH: smart-scaling-v3.32
   # Our look (colours, fonts, logo). Branched from PATCH_BRANCH; only its own
   # commits are applied, after the patch. Kept apart so smart-scaling stays
   # clean for upstream.
-  SKIN_BRANCH: recipes-bread-bin-v3.29
-  # The upstream commit our patch was written on (v3.29.0). Until a release
+  SKIN_BRANCH: recipes-bread-bin-v3.32
+  # The upstream commit our patch was written on (v3.32.0). Until a release
   # contains it, we build on this commit itself.
-  PATCH_BASE: 89a14202dd8044749cce444147ea4b301c77af13
+  PATCH_BASE: 8cc506baa850847d31bf01bc6a99c373c5c5c98b
 
 jobs:
   build:
